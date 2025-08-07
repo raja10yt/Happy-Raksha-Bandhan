@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan!</title>
+    <style>
+        /* उत्सव वाले फ़ॉन्ट आयात करना */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* एनिमेशन कीफ़्रेम (कोई बदलाव नहीं) */
+        @keyframes glowing-border { 0%{box-shadow:0 0 10px #ff69b4} 50%{box-shadow:0 0 20px #ff1493} 100%{box-shadow:0 0 10px #ff69b4} }
+        @keyframes spin-and-float { 0%{transform:translateY(0) translateX(0) rotate(0)} 25%{transform:translateY(-15px) translateX(15px) rotate(90deg)} 50%{transform:translateY(0) translateX(0) rotate(180deg)} 75%{transform:translateY(15px) translateX(-15px) rotate(270deg)} 100%{transform:translateY(0) translateX(0) rotate(360deg)} }
+        @keyframes fade-in { from{opacity:0} to{opacity:1} }
+        @keyframes colorful-background { 0%{background-position:0 50%} 50%{background-position:100% 50%} 100%{background-position:0 50%} }
+        @keyframes text-motion { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes pulse { 0%{transform:scale(1)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }
+        @keyframes pulse-button { 0%{transform:scale(1);box-shadow:0 4px 8px rgba(0,0,0,.2)} 50%{transform:scale(1.05);box-shadow:0 6px 12px rgba(37,211,102,.5)} 100%{transform:scale(1);box-shadow:0 4px 8px rgba(0,0,0,.2)} }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            background: #f0f2f5; /* बॉडी का बैकग्राउंड कलर दिया */
+            overflow-x: hidden;
+        }
+
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 100;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffcbde, #c5a9f8, #9eafff);
+            background-size: 400% 400%; animation: colorful-background 15s ease infinite;
+            transition: opacity 1s;
+        }
+        #splash-screen img { width: 200px; max-width: 50%; animation: pulse 2s infinite ease-in-out; }
+        #splash-screen p { color: white; font-family: 'Dancing Script', cursive; font-size: 2rem; margin-top: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,.5); }
+
+        /* --- सबसे महत्वपूर्ण बदलाव --- */
+        #main-content {
+            display: none; /* शुरू में छिपा रहेगा */
+            width: 100%;
+            padding: 20px 0; /* ऊपर-नीचे थोड़ी जगह */
+            /* Flexbox का सही इस्तेमाल */
+            display: flex;
+            flex-direction: column; /* यह सभी बच्चों को वर्टिकल लाइन में रखेगा */
+            align-items: center;   /* सभी बच्चों को हॉरिजॉन्टली सेंटर करेगा */
+            justify-content: flex-start; /* ऊपर से शुरू करेगा */
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffcbde, #c5a9f8, #9eafff);
+            background-size: 400% 400%;
+            animation: colorful-background 15s ease infinite, fade-in 1s forwards;
+        }
+<script type='text/javascript' src='//pl26004140.profitableratecpm.com/0f/c0/91/0fc09152a2d967fedd000843e3476583.js'></script>
+        /* बैनर विज्ञापन के लिए स्टाइल */
+        .ad-banner {
+            width: 100%; /* पूरी चौड़ाई लेगा */
+            max-width: 728px; /* डेस्कटॉप पर अधिकतम चौड़ाई */
+            min-height: 90px;
+            margin-bottom: 20px; /* नीचे वाले एलिमेंट से दूरी */
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 2px dashed #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem; color: #555;
+            padding: 10px; /* अंदर थोड़ी जगह */
+        }
+        /* आखिरी बैनर के नीचे मार्जिन नहीं चाहिए */
+        .ad-banner:last-child {
+            margin-bottom: 0;
+        }
+<script type='text/javascript' src='//pl26079524.profitableratecpm.com/75/60/39/756039853584fda010a47660c97139c1.js'></script>
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,.3);
+            width: 90%; /* मोबाइल पर 90% चौड़ाई */
+            max-width: 500px; /* डेस्कटॉप पर अधिकतम 500px */
+            position: relative; z-index: 2;
+            border: 3px solid #ff69b4;
+            animation: glowing-border 3s infinite ease-in-out;
+            color: #4b0082;
+            margin-bottom: 20px; /* नीचे वाले बैनर से दूरी */
+        }
+
+        /* एनिमेटेड आइकॉन (कोई बदलाव नहीं) */
+        .animated-icon{position:fixed;font-size:2rem;color:#ff69b4;animation:spin-and-float 15s infinite ease-in-out,fade-in 2s forwards;opacity:0;z-index:1;text-shadow:0 0 5px #fff,0 0 10px #ff1493}.animated-icon.icon1{top:10%;left:5%;animation-delay:0s;animation-duration:10s}.animated-icon.icon2{top:20%;right:10%;animation-delay:2s;animation-duration:12s}.animated-icon.icon3{bottom:15%;left:15%;animation-delay:4s;animation-duration:14s}.animated-icon.icon4{bottom:5%;right:5%;animation-delay:6s;animation-duration:11s}.animated-icon.icon5{top:40%;left:25%;animation-delay:1s;animation-duration:13s}.animated-icon.icon6{top:50%;right:20%;animation-delay:3s;animation-duration:15s}
+        
+        /* बाकी CSS (कोई बड़ा बदलाव नहीं) */
+        h1, .shayari, .name-section, .gift-options, .audio-player, .whatsapp-button, .image-container { animation: text-motion 1s ease-out forwards; opacity: 0; }
+        h1 { animation-delay: 0.2s; } .image-container { animation-delay: 0.4s; } .shayari { animation-delay: 0.6s; } .name-section { animation-delay: 0.8s; } .gift-options { animation-delay: 1.0s; } .audio-player { animation-delay: 1.2s; }
+        .whatsapp-button { animation: text-motion 1s ease-out forwards, pulse-button 2s infinite 1.5s; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #ff69b4; margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,.1); }
+        .image-container img { width: 100%; height: auto; max-width: 350px; border-radius: 15px; margin: 15px 0; border: 2px solid #ff69b4; box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+        .shayari { font-size: 1rem; line-height: 1.5; margin: 25px 0; font-style: italic; }
+        .name-section p { font-size: 1rem; font-weight: 600; margin-bottom: 5px; }
+        #name-input { padding: 12px 15px; width: calc(100% - 40px); max-width: 300px; border-radius: 10px; border: 2px solid #ffc0cb; font-size: 1.1rem; text-align: center; transition: box-shadow .3s ease, border-color .3s ease; }
+        #name-input:focus { outline: none; border-color: #ff69b4; box-shadow: 0 0 10px #ff69b4; }
+        .gift-options h3 { font-family: 'Dancing Script', cursive; color: #ff69b4; font-size: 1.5rem; margin-bottom: 10px; }
+        .gift-options a { display: inline-block; background-color: #ff69b4; color: white; padding: 8px 15px; border-radius: 20px; text-decoration: none; margin: 5px; font-weight: 600; font-size: .9rem; transition: background-color .3s ease, transform .3s ease; }
+        .audio-player { margin-top: 15px; }
+        .audio-player audio { width: 100%; max-width: 280px; border-radius: 50px; }
+        .whatsapp-button { background-color: #25d366; color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-size: 1.1rem; font-weight: 600; margin-top: 20px; display: inline-block; }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="splash-screen">
+        <img src="click Rakhi.gif" alt="Gift Box">
+        <p>इस तोहफे पर क्लिक करें!</p>
+    </div>
+
+    <!-- यह मुख्य कंटेनर अब सभी आइटम्स को सही से हैंडल करेगा -->
+    <div id="main-content">
+        
+        <!-- ======================= TOP BANNER ======================= -->
+        <div class="ad-banner">
+            <!-- यहाँ अपना टॉप बैनर विज्ञापन कोड पेस्ट करें -->
+            <p><script type="text/javascript">
+	atOptions = {
+		'key' : 'dc6d8202db12928d864bcce93d745cda',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/dc6d8202db12928d864bcce93d745cda/invoke.js"></script></p>
+        </div>
+        <!-- ======================================================== -->
+
+        <!-- वेबसाइट का मुख्य कंटेंट बॉक्स -->
+        <div class="container">
+            <h1>Happy Raksha Bandhan!</h1>
+            <div class="image-container">
+                <img src="rakhi.jpg" alt="Raksha Bandhan Special">
+            </div>
+            <div class="shayari">
+                <p>
+                    रिश्ता है जन्मों का हमारा, <br>
+                    इस पावन दिन का है यह वादा। <br>
+                    बंधन है यह प्यार का, <br>
+                    जिसे निभाएंगे हम सदा। <br>
+                    <br>
+                    Happy Raksha Bandhan!
+                </p>
+            </div>
+            <div class="name-section">
+                <p>स्नेह सहित, भेज रहा/रही हूँ:</p>
+                <input type="text" id="name-input" placeholder="✨ अपना नाम यहाँ लिखें ✨">
+            </div>
+            <div class="gift-options">
+                <h3>आपके लिए एक प्यारा सा तोहफा</h3>
+                <a href="https://www.amazon.in/gift-cards/b?ie=UTF8&node=3704982031" target="_blank">ई-गिफ्ट कार्ड</a>
+                <a href="https://www.floweraura.com/send-rakhi-gifts" target="_blank">स्पेशल गिफ्ट्स</a>
+            </div>
+            <div class="audio-player">
+                <audio id="rakhi-song" controls loop>
+                    <source src="rakshabandhan(MP3_160K).mp3" type="audio/mpeg">
+                    आपका ब्राउज़र ऑडियो एलिमेंट को सपोर्ट नहीं करता।
+                </audio>
+            </div>
+            <a href="#" class="whatsapp-button" id="whatsapp-share">💚 WhatsApp पर भेजें</a>
+        </div>
+
+        <!-- ======================= BOTTOM BANNER ====================== -->
+        <div class="ad-banner">
+            <!-- यहाँ अपना बॉटम बैनर विज्ञापन कोड पेस्ट करें -->
+            <p><script type="text/javascript">
+	atOptions = {
+		'key' : 'dc6d8202db12928d864bcce93d745cda',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/dc6d8202db12928d864bcce93d745cda/invoke.js"></script></p>
+        </div>
+        <!-- ========================================================== -->
+
+        <span class="animated-icon icon1">🎁</span>
+        <span class="animated-icon icon2">🍫</span>
+        <span class="animated-icon icon3">💖</span>
+        <span class="animated-icon icon4">🍬</span>
+        <span class="animated-icon icon5">💖</span>
+        <span class="animated-icon icon6">✨</span>
+    </div>
+
+    <script>
+        const splashScreen = document.getElementById('splash-screen');
+        const mainContent = document.getElementById('main-content');
+        const backgroundSong = document.getElementById('rakhi-song');
+
+        splashScreen.addEventListener('click', () => {
+            backgroundSong.play().catch(e => console.log("Audio play failed but continuing."));
+            splashScreen.style.opacity = '0';
+            setTimeout(() => { splashScreen.style.display = 'none'; }, 1000);
+            mainContent.style.display = 'flex'; // यहाँ display: flex करना महत्वपूर्ण है
+        });
+
+        const whatsappButton = document.getElementById('whatsapp-share');
+        const nameInput = document.getElementById('name-input');
+        whatsappButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            const name = nameInput.value.trim() || 'आपके किसी प्रिय ने';
+            const websiteLink = window.location.href;
+            const message = `💖 ${name} ने आपके लिए रक्षाबंधन का एक खास तोहफा भेजा है! 🎁\n\nइसे खोलने के लिए नीचे दिए गए लिंक पर क्लिक करें! 👇\n${websiteLink}`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+
+</html>
